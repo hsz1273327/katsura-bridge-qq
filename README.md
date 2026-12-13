@@ -1,4 +1,4 @@
-# katsra-bridge-qq
+# katsura-bridge-qq
 
 Official QQ Bot bridge plugin for [OpenKatsura](https://github.com/hsz1273327/openkatsura) — connect QQ private, group, and guild chats via the QQ Open Platform v2 WebSocket API.
 
