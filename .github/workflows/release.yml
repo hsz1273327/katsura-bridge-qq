@@ -1,0 +1,33 @@
+name: Release Plugin Archive
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck & test
+        run: npm run typecheck && npm test
+      - name: Build self-contained plugin bundle
+        run: npm run build
+      - name: Package plugin archive
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cp LICENSE README.md dist/
+          (cd dist && zip -r "../bridge-qq-${TAG}.zip" manifest.json index.js LICENSE README.md)
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: bridge-qq-*.zip
+          generate_release_notes: true
